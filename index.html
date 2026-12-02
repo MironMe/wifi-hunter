@@ -3,90 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050906">
-  <meta name="description" content="A retro terminal-style Wi-Fi security education dashboard with a local-only password lab.">
-  <title>WIFI HUNTER // Defensive Network Console</title>
+  <meta name="theme-color" content="#101a16">
+  <meta name="description" content="Simple, honest help for viewing and recovering your own Wi-Fi network details.">
+  <title>Wi-Fi Helper</title>
   <style>
-    :root{color-scheme:dark;--bg:#050906;--panel:#09120c;--panel2:#0b160e;--line:#1d542d;--green:#57ff79;--soft:#a6eeb4;--dim:#65a575;--red:#ff6262;--amber:#ffd166;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
-    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:radial-gradient(ellipse at 50% -20%,#12351c 0,transparent 45%),var(--bg);color:var(--soft);font:14px/1.55 var(--mono);min-height:100vh} button,input,select{font:inherit} button{cursor:pointer} a{color:var(--green)}
-    .shell{max-width:1450px;margin:auto;padding:20px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--line);background:#07100a;padding:13px 17px;box-shadow:0 0 25px #21f34b0b}.brand{color:var(--green);font-size:clamp(17px,3vw,24px);letter-spacing:.13em;font-weight:800}.brand span{color:var(--soft);font-size:11px;letter-spacing:.04em;font-weight:400}.status{display:flex;align-items:center;gap:9px;color:var(--dim);font-size:11px;text-align:right}.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);display:inline-block;animation:pulse 1.7s infinite}@keyframes pulse{50%{opacity:.35}}
-    .notice{border:1px solid #735b1e;color:var(--amber);background:#211b0a;padding:11px 14px;margin:15px 0;font-size:12px}.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px}.nav,.card{border:1px solid var(--line);background:linear-gradient(145deg,#0a140d,#070d09)}.nav{padding:10px;height:max-content;position:sticky;top:12px}.nav-label{padding:8px 10px 12px;color:var(--dim);font-size:10px;letter-spacing:.15em}.nav button{display:block;width:100%;text-align:left;color:var(--soft);background:transparent;border:0;border-left:2px solid transparent;padding:10px;margin:2px 0;font-size:12px}.nav button:hover,.nav button.active{background:#102417;border-left-color:var(--green);color:var(--green)}.nav .nav-status{font-size:10px;color:var(--dim);border-top:1px solid #193c23;margin-top:12px;padding:12px 8px}
-    main{min-width:0}.hero{padding:20px;border:1px solid var(--line);background:linear-gradient(110deg,#0c1a10,#07100a);margin-bottom:15px}.eyebrow{color:var(--dim);font-size:10px;letter-spacing:.18em}.hero h1{font-size:clamp(20px,4vw,32px);color:var(--green);margin:7px 0}.hero p{margin:0;color:var(--dim);font-size:12px;max-width:780px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{padding:17px;min-width:0}.card.full{grid-column:1/-1}.card h2{color:var(--green);font-size:13px;letter-spacing:.11em;margin:0 0 12px}.card h2:before{content:"[+] ";color:var(--dim)}.muted{color:var(--dim);font-size:11px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread{justify-content:space-between}.btn{border:1px solid var(--green);color:var(--green);background:#0b1a0e;padding:9px 13px;font-size:11px;letter-spacing:.06em}.btn:hover:not(:disabled){background:var(--green);color:#061008;box-shadow:0 0 16px #57ff7955}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.secondary{border-color:#397347;color:var(--soft);background:#09130c}.btn.danger{border-color:#a34545;color:#ff9b9b}.field{width:100%;background:#030704;border:1px solid #285435;color:var(--green);padding:11px;outline:none}.field:focus{border-color:var(--green);box-shadow:0 0 0 2px #57ff791a}.field::placeholder{color:#4b7957}.metric{font-size:22px;color:var(--green);margin:4px 0}.result{min-height:50px;border-left:2px solid var(--line);padding:8px 12px;background:#050b07;margin-top:12px;font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere}.result.warn{border-color:var(--amber);color:var(--amber)}.result.error{border-color:var(--red);color:#ff9999}.result.good{border-color:var(--green);color:var(--soft)}.bar{height:6px;background:#17251a;margin:9px 0}.bar span{display:block;height:100%;width:0;background:var(--green);transition:width .25s}.log{height:154px;overflow:auto;background:#030704;border:1px solid #193c23;padding:10px;color:#75be84;font-size:10px}.log div{margin:2px 0}.log .bad{color:var(--red)}.log .ok{color:var(--green)}.log .warn{color:var(--amber)}.report-list{padding-left:18px;color:var(--soft);font-size:11px}.report-list li{margin:6px 0}.pill{border:1px solid #285435;padding:3px 7px;color:var(--dim);font-size:10px}.terminal-cursor{display:inline-block;width:8px;height:14px;background:var(--green);vertical-align:-2px;animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}footer{margin:20px 0;color:#55715b;text-align:center;font-size:10px}.hidden{display:none!important}.scanbox{border:1px dashed #285435;padding:14px;margin:12px 0;background:#050b07}.score{font-size:28px;color:var(--green)}.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}.check{padding:7px;border:1px solid #193c23;font-size:10px}.check.pass{color:var(--green)}.check.fail{color:var(--amber)}.check.fail:before{content:"! ";color:var(--amber)}.check.pass:before{content:"✓ ";color:var(--green)}
-    @media(max-width:850px){.layout{grid-template-columns:1fr}.nav{position:static;display:flex;overflow:auto;gap:3px}.nav-label,.nav-status{display:none!important}.nav button{width:auto;white-space:nowrap;border-left:0;border-bottom:2px solid transparent}.nav button.active{border-bottom-color:var(--green)}.grid{grid-template-columns:1fr}.card.full{grid-column:auto}}@media(max-width:520px){.shell{padding:10px}.topbar{align-items:flex-start}.status{max-width:120px}.checks{grid-template-columns:1fr}}
+    :root {
+      color-scheme: light;
+      --ink: #17231d;
+      --muted: #59685f;
+      --green: #176b45;
+      --green-dark: #105437;
+      --pale: #edf6ef;
+      --line: #dce6de;
+      --paper: #fff;
+      --bg: #f5f8f5;
+      --notice: #fff7df;
+      --notice-line: #e8d28d;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--bg); line-height: 1.55; }
+    .wrap { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 48px; }
+    header { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; }
+    .mark { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 13px; color: white; background: var(--green); font-size: 22px; }
+    header strong { font-size: 18px; letter-spacing: -.02em; }
+    header span { display: block; color: var(--muted); font-size: 13px; }
+    .intro { margin-bottom: 22px; }
+    h1 { margin: 0 0 8px; font-size: clamp(30px, 6vw, 42px); line-height: 1.12; letter-spacing: -.04em; }
+    p { margin: 8px 0; }
+    .intro p, .muted { color: var(--muted); }
+    .card { padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: 0 8px 28px #14281a08; }
+    .card + .card { margin-top: 16px; }
+    h2 { margin: 0 0 8px; font-size: 19px; letter-spacing: -.02em; }
+    .notice { margin: 18px 0; padding: 15px 16px; border: 1px solid var(--notice-line); border-radius: 12px; background: var(--notice); }
+    .notice strong { display: block; margin-bottom: 3px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    button, select { min-height: 44px; border-radius: 9px; font: inherit; }
+    button { padding: 9px 14px; border: 0; color: white; background: var(--green); font-weight: 650; cursor: pointer; }
+    button:hover { background: var(--green-dark); }
+    button:focus-visible, select:focus-visible { outline: 3px solid #68b98d; outline-offset: 2px; }
+    select { padding: 8px 34px 8px 11px; border: 1px solid #bdcbc0; color: var(--ink); background: white; }
+    .result { min-height: 24px; margin-top: 12px; color: var(--green-dark); font-weight: 600; }
+    .steps { margin: 13px 0 0; padding-left: 22px; }
+    .steps li { padding: 3px 0; }
+    .tip { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--pale); color: #284b36; }
+    .checklist { display: grid; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+    .checklist li { display: flex; gap: 10px; align-items: flex-start; }
+    .check { color: var(--green); font-weight: 800; }
+    footer { padding-top: 22px; color: var(--muted); font-size: 12px; text-align: center; }
+    @media (max-width: 520px) { .wrap { padding-top: 20px; } .card { padding: 18px; } }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <header class="topbar"><div class="brand">WIFI HUNTER <span>// DEFENSIVE CONSOLE v1.0</span></div><div class="status"><i class="dot"></i><span id="system-status">LOCAL CONSOLE ONLINE<br>NO NETWORK SCAN RUNNING</span></div></header>
-    <div class="notice"><strong>AUTHORIZED, LOCAL-ONLY TOOL.</strong> This browser page cannot identify nearby SSIDs or read saved Wi-Fi passwords. It never fabricates scan results, requests credentials for real networks, or sends your data anywhere. The password lab is a small local demonstration only.</div>
-    <div class="layout">
-      <nav class="nav" aria-label="Dashboard sections"><div class="nav-label">SYSTEM MODULES</div>
-        <button class="active" data-target="dashboard">▸ OVERVIEW</button><button data-target="discovery">▸ NETWORK DISCOVERY</button><button data-target="auditor">▸ WIFI SECURITY AUDITOR</button><button data-target="recovery">▸ PASSWORD RECOVERY</button><button data-target="strength">▸ PASSWORD STRENGTH</button><button data-target="lab">▸ EDUCATIONAL LAB</button><button data-target="reports">▸ NETWORK REPORTS</button><button data-target="terminal">▸ SYSTEM TERMINAL</button><button data-target="settings">▸ SETTINGS</button>
-        <div class="nav-status">SESSION: <span id="session-id">LOCAL</span><br>DATA STORAGE: NONE<br>OUTBOUND REQUESTS: NONE</div>
-      </nav>
-      <main>
-        <section id="dashboard" class="hero"><div class="eyebrow">SECURITY OPERATIONS // PERSONAL NETWORKS</div><h1>Defend your wireless perimeter<span class="terminal-cursor"></span></h1><p>A practical, honest dashboard for understanding Wi-Fi security. Browser permission and hardware limits are shown plainly; only genuine local computations produce results.</p></section>
-        <div class="grid">
-          <section id="discovery" class="card"><div class="row spread"><h2>NETWORK DISCOVERY</h2><span class="pill">OS INTEGRATION: UNAVAILABLE IN BROWSER</span></div><p class="muted">A normal web page has no standard permission to enumerate nearby Wi-Fi networks. No network names or signal levels will be made up.</p><div class="scanbox"><div class="muted">SCAN STATUS</div><div class="metric" id="scan-status">IDLE — NO DATA</div><div class="muted" id="connection-detail">Browser has not exposed Wi-Fi network identity.</div></div><button class="btn" id="scan-btn">CHECK BROWSER CAPABILITIES</button><div class="result" id="scan-result" aria-live="polite">Ready. Capability check reports what the browser exposes; it does not scan Wi-Fi.</div><p class="muted">For your own device, use your operating system’s Wi-Fi settings or an administrator-approved diagnostic utility. This static page cannot invoke native scanning tools.</p></section>
-          <section id="auditor" class="card"><h2>WIFI SECURITY AUDITOR</h2><p class="muted">Answer based on your router settings. The checklist is local guidance, not a radio scan or cryptographic audit.</p><div class="checks" id="audit-checks"><label class="check"><input type="checkbox" value="modern"> WPA3 or WPA2-AES enabled</label><label class="check"><input type="checkbox" value="unique"> Unique, long Wi-Fi passphrase</label><label class="check"><input type="checkbox" value="admin"> Router admin password changed</label><label class="check"><input type="checkbox" value="update"> Router firmware is up to date</label><label class="check"><input type="checkbox" value="wps"> WPS disabled if not needed</label><label class="check"><input type="checkbox" value="guest"> Guest network isolated</label></div><button class="btn" id="audit-btn">ASSESS MY CHECKLIST</button><div class="result" id="audit-result" aria-live="polite">No assessment yet.</div></section>
-          <section id="recovery" class="card"><h2>PASSWORD RECOVERY</h2><p class="muted">This page cannot read operating-system keychains or reveal saved credentials. Use the supported recovery route for a network and router you own or administer.</p><ol class="report-list"><li>Check the router label or your own setup records; some routers print the original network key.</li><li>On a device you own, inspect the OS Wi-Fi settings for its documented “show password” option. Authenticate locally when prompted.</li><li>Sign in to your router’s official admin interface and set a new Wi-Fi passphrase if you have authorized access.</li><li>If admin access is lost, consult the router manufacturer/ISP. A factory reset may erase configuration; follow their instructions.</li></ol><label class="muted" for="recovery-notes">Private recovery notes (stay in this tab; not saved or uploaded)</label><textarea class="field" id="recovery-notes" rows="3" placeholder="Optional checklist notes — do not enter passwords"></textarea><div class="row" style="margin-top:9px"><button class="btn secondary" id="clear-notes">CLEAR NOTES</button><span class="muted">Notes remain only in page memory.</span></div><div class="result" id="recovery-result">No credential recovery is performed by this browser page.</div></section>
-          <section id="strength" class="card"><h2>PASSWORD STRENGTH TESTER</h2><p class="muted">Enter a throwaway sample, never a current or reused password. Analysis runs in this browser; input is not stored, transmitted, or displayed back.</p><input class="field" id="password-input" type="password" autocomplete="off" spellcheck="false" placeholder="Type a sample passphrase"><div class="row" style="margin-top:9px"><button class="btn" id="analyze-btn">ANALYZE LOCALLY</button><button class="btn secondary" id="show-toggle" aria-pressed="false">SHOW/HIDE</button><button class="btn secondary" id="clear-password">CLEAR</button></div><div class="bar"><span id="strength-bar"></span></div><div class="result" id="strength-result" aria-live="polite">Waiting for a sample. Nothing is sent to a server.</div></section>
-          <section id="lab" class="card"><h2>EDUCATIONAL PASSWORD TESTING LAB</h2><p class="muted">Controlled toy demonstration: guesses are tried only against the sample you enter here. No Wi-Fi, router, external dictionary, or network connection is involved.</p><label for="lab-password" class="muted">Set a sample password (do not use a real credential)</label><input id="lab-password" class="field" type="password" autocomplete="off" placeholder="e.g. summer2024"><div class="row" style="margin-top:9px"><button class="btn" id="lab-run">RUN LOCAL DEMO</button><button class="btn secondary" id="lab-clear">RESET LAB</button></div><div class="bar"><span id="lab-bar"></span></div><div class="result" id="lab-result" aria-live="polite">Lab idle. The small built-in list contains common educational examples.</div><p class="muted">This is not a real cracking benchmark. Real password security depends on length, uniqueness, router protections, and secure password storage.</p></section>
-          <section id="reports" class="card"><h2>NETWORK REPORTS</h2><p class="muted">Generate a report from this session’s actual checklist and capability status. No discovered-network data exists unless your OS tool supplies it elsewhere.</p><button class="btn" id="download-report">DOWNLOAD SESSION REPORT</button><div class="result" id="report-result">Report not generated.</div></section>
-          <section id="terminal" class="card"><div class="row spread"><h2>SYSTEM TERMINAL</h2><button class="btn secondary" id="clear-log">CLEAR LOG</button></div><div id="log" class="log" role="log" aria-live="polite"></div><p class="muted">Read-only activity log for actions performed in this page.</p></section>
-          <section id="settings" class="card full"><h2>SETTINGS</h2><div class="row spread"><div><div class="muted">PRIVACY MODE</div><div>Local-only analysis • no cookies • no external scripts</div></div><button class="btn secondary" id="privacy-info">VERIFY PAGE PRIVACY</button></div><div class="result" id="settings-result">No passwords are stored. No network requests are made by this application.</div></section>
+  <div class="wrap">
+    <header>
+      <div class="mark" aria-hidden="true">⌁</div>
+      <div><strong>Wi-Fi Helper</strong><span>Simple guidance for your own network</span></div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <h1>Your Wi-Fi, made simpler.</h1>
+        <p>Find nearby networks and manage saved passwords using the settings on your device.</p>
+      </section>
+
+      <section class="notice" aria-label="Important limitation">
+        <strong>A website can’t scan nearby Wi-Fi or reveal its passwords.</strong>
+        Browsers do not provide access to nearby network names or saved Wi-Fi credentials. This page does not pretend to scan, collect passwords, or connect to networks.
+      </section>
+
+      <section class="card" aria-labelledby="nearby-title">
+        <h2 id="nearby-title">View nearby networks</h2>
+        <p class="muted">Open your device’s Wi-Fi settings to see real network names and choose a network you’re allowed to use.</p>
+        <div class="row">
+          <label for="device">Choose your device:</label>
+          <select id="device">
+            <option value="iphone">iPhone or iPad</option>
+            <option value="android">Android</option>
+            <option value="windows">Windows</option>
+            <option value="mac">Mac</option>
+          </select>
+          <button id="steps-button" type="button">Show steps</button>
         </div>
-        <footer>WIFI HUNTER // DEFENSIVE EDUCATION ONLY // NEVER TEST NETWORKS WITHOUT EXPLICIT AUTHORIZATION</footer>
-      </main>
-    </div>
+        <p id="steps-result" class="result" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card" aria-labelledby="password-title">
+        <h2 id="password-title">Find a password for your own network</h2>
+        <p class="muted">If you own or are authorized to manage the network, check the device or router where its password is saved.</p>
+        <ul class="steps">
+          <li><strong>iPhone or iPad:</strong> Settings → Wi-Fi → tap the info button beside your connected network → Password. Authenticate to view it.</li>
+          <li><strong>Android:</strong> Settings → Network &amp; internet (wording varies) → Internet/Wi-Fi → select the network → Share. Authenticate if asked.</li>
+          <li><strong>Windows:</strong> Open Wi-Fi properties for the connected network and look for the security key option. Your organization may restrict this.</li>
+          <li><strong>Mac:</strong> Check the Passwords app or your saved passwords/keychain for the network name.</li>
+          <li><strong>Router:</strong> Check its label or the official router/ISP app. If needed, use the router’s documented reset process to set a new password.</li>
+        </ul>
+        <div class="tip">Menu names differ by device and software version. Never share your Wi-Fi password with someone you don’t trust.</div>
+      </section>
+
+      <section class="card" aria-labelledby="secure-title">
+        <h2 id="secure-title">Quick security check</h2>
+        <ul class="checklist">
+          <li><span class="check" aria-hidden="true">✓</span><span>Use WPA3-Personal or WPA2-AES security; avoid WEP and outdated modes.</span></li>
+          <li><span class="check" aria-hidden="true">✓</span><span>Choose a long, unique Wi-Fi passphrase and change the router’s default admin password.</span></li>
+          <li><span class="check" aria-hidden="true">✓</span><span>Install router updates and use a guest network for visitors and smart devices.</span></li>
+        </ul>
+      </section>
+    </main>
+    <footer>Private by design: no passwords are requested, stored, or sent anywhere.</footer>
   </div>
-<script>
-(() => {
-  'use strict';
-  const $ = (id) => document.getElementById(id);
-  const log = $('log');
-  const stamp = () => new Date().toLocaleTimeString();
-  function writeLog(message, kind='') { const line=document.createElement('div'); if(kind) line.className=kind; line.textContent=`[${stamp()}] ${message}`; log.appendChild(line); log.scrollTop=log.scrollHeight; }
-  writeLog('WIFI HUNTER local console initialized. No network scan is running.', 'ok');
-  writeLog('Privacy guard active: no credential storage or outbound requests.', 'ok');
-  document.querySelectorAll('.nav button').forEach(button => button.addEventListener('click', () => { document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active')); button.classList.add('active'); const section=$(button.dataset.target); if(section) section.scrollIntoView({behavior:'smooth',block:'start'}); }));
-  $('scan-btn').addEventListener('click', () => {
-    const result=$('scan-result'); $('scan-status').textContent='UNAVAILABLE — BROWSER RESTRICTION';
-    const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
-    const details=[];
-    if(connection){ if(connection.type) details.push(`Connection API type: ${connection.type} (not an SSID)`); if(connection.effectiveType) details.push(`Effective link category: ${connection.effectiveType}`); if(connection.downlink) details.push(`Estimated downlink: ${connection.downlink} Mbps`); }
-    $('connection-detail').textContent=details.length?details.join(' · '):'No Network Information API exposed by this browser.';
-    result.textContent='No Wi-Fi scan performed. Browser pages cannot enumerate nearby SSIDs, security protocols, encryption, or signal levels. Use OS settings or an authorized native utility.'; result.className='result warn';
-    writeLog('Capability check completed; no networks discovered (browser API limitation).','warn');
-  });
-  const auditRecommendations={modern:'Use WPA3-Personal or WPA2-Personal with AES; avoid obsolete WEP/TKIP.',unique:'Use a unique passphrase of at least 16 characters, ideally several random words.',admin:'Change the router administrator password; it is separate from the Wi-Fi password.',update:'Install router firmware updates from the manufacturer or ISP.',wps:'Disable WPS if you do not need it.',guest:'Use an isolated guest network for visitors and untrusted devices.'};
-  $('audit-btn').addEventListener('click',()=>{const checks=[...document.querySelectorAll('#audit-checks input')];const yes=checks.filter(c=>c.checked).length;const missing=checks.filter(c=>!c.checked).map(c=>auditRecommendations[c.value]);const score=Math.round(yes/checks.length*100);const text=`Self-assessment: ${score}% (${yes}/${checks.length} controls marked).\n${missing.length?'Recommended next steps:\n• '+missing.join('\n• '):'All listed controls marked. Verify each against your router configuration.'}\nThis is checklist guidance only—not a scan.`;$('audit-result').textContent=text;$('audit-result').className='result '+(score===100?'good':'warn');writeLog(`Personal Wi-Fi checklist assessed: ${yes}/${checks.length} controls marked.`);});
-  function analyzePassword(raw){
-    const p=raw; const lower=p.toLowerCase(); const checks=[]; const add=(name,ok)=>checks.push({name,ok});
-    add(`Length: ${p.length} characters (target ≥16)`,p.length>=16); add('Mixed letter case',/[a-z]/.test(p)&&/[A-Z]/.test(p)); add('Contains digits',/[0-9]/.test(p)); add('Contains symbols',/[^A-Za-z0-9]/.test(p));
-    const common=['password','123456','qwerty','letmein','admin','welcome','iloveyou','changeme','password123'];
-    const commonHit=common.some(x=>lower.includes(x)); add('Avoids common password words',!commonHit);
-    const sequence=/(0123|1234|2345|3456|4567|5678|6789|abcd|qwerty|asdf|zxcv)/i.test(p); add('Avoids obvious sequences / keyboard runs',!sequence);
-    const repeated=/(.)\1{2,}/.test(p); add('Avoids 3+ repeated characters',!repeated);
-    const words=lower.match(/[a-z]{3,}/g)||[]; const year=/(19|20)\d{2}/.test(p); add('Avoids a standalone-looking year',!year);
-    let pool=0;if(/[a-z]/.test(p))pool+=26;if(/[A-Z]/.test(p))pool+=26;if(/[0-9]/.test(p))pool+=10;if(/[^A-Za-z0-9]/.test(p))pool+=33;
-    const entropy=p.length&&pool? p.length*Math.log2(pool):0;
-    let score=0;if(p.length>=8)score+=20;if(p.length>=12)score+=18;if(p.length>=16)score+=18;if(pool>=62)score+=12;if(pool>=80)score+=7;if(!commonHit)score+=10;if(!sequence)score+=8;if(!repeated)score+=7;if(year)score-=8;if(words.some(w=>['summer','dragon','monkey','football','baseball',' sunshine'].includes(w)))score-=12;score=Math.max(0,Math.min(100,score));
-    let grade=score<30?'WEAK':score<55?'FAIR':score<78?'GOOD':'STRONG';
-    const rec=[];if(p.length<16)rec.push('Use at least 16 characters; a longer unique passphrase is easier to remember.');if(commonHit||sequence||repeated)rec.push('Remove common words, predictable sequences, or repeated characters.');if(year)rec.push('Avoid dates and years that can be guessed from personal information.');if(!/[A-Z]/.test(p)||!/[a-z]/.test(p)||!/[0-9]/.test(p)||!/[^A-Za-z0-9]/.test(p))rec.push('Consider a longer randomly generated passphrase; character variety helps but length and uniqueness matter most.');rec.push('Use a unique password for Wi-Fi and store it in a reputable password manager.');
-    return {score,grade,entropy:Math.round(entropy),checks,rec};
-  }
-  $('analyze-btn').addEventListener('click',()=>{const input=$('password-input');const raw=input.value;if(!raw){$('strength-result').textContent='Enter a non-sensitive sample to analyze.';$('strength-result').className='result warn';return;}try{const a=analyzePassword(raw);$('strength-bar').style.width=`${a.score}%`;$('strength-result').textContent=`Estimated rating: ${a.grade} (${a.score}/100)\nLength: ${raw.length} characters · rough character-set estimate: ${a.entropy} bits (not a crack-time guarantee)\n\nChecks:\n${a.checks.map(c=>`${c.ok?'PASS':'REVIEW'} — ${c.name}`).join('\n')}\n\nRecommendations:\n• ${a.rec.join('\n• ')}\n\nInput is analyzed in memory only; clear it when finished.`;$('strength-result').className='result '+(a.score>=78?'good':'warn');writeLog(`Password sample analyzed locally: ${a.grade}, score ${a.score}/100. Input was not logged or stored.`); }catch(e){$('strength-result').textContent='Analysis failed safely. Clear the sample and try again.';$('strength-result').className='result error';writeLog('Password analysis error; input was not logged.','bad');} });
-  $('show-toggle').addEventListener('click',()=>{const input=$('password-input');const show=input.type==='password';input.type=show?'text':'password';$('show-toggle').setAttribute('aria-pressed',String(show));});$('clear-password').addEventListener('click',()=>{$('password-input').value='';$('strength-bar').style.width='0';$('strength-result').textContent='Sample cleared from the input field.';$('strength-result').className='result';writeLog('Password tester input cleared.');});
-  const dictionary=['12345678','password','password123','qwerty123','letmein','welcome1','iloveyou','admin123','summer2024','changeme'];
-  let labTimer=null;
-  $('lab-run').addEventListener('click',()=>{if(labTimer){clearInterval(labTimer);labTimer=null;}const target=$('lab-password').value;if(!target){$('lab-result').textContent='Enter a toy sample first. Do not use any real or reused password.';$('lab-result').className='result warn';return;}const runList=dictionary.slice();let i=0,found=null;$('lab-run').disabled=true;$('lab-bar').style.width='0';$('lab-result').textContent=`Testing ${runList.length} built-in toy guesses locally…`;$('lab-result').className='result';writeLog(`Local toy lab started (${runList.length} fixed candidates); no network activity.`);labTimer=setInterval(()=>{if(i>=runList.length||found!==null){clearInterval(labTimer);labTimer=null;$('lab-run').disabled=false;if(found!==null){$('lab-result').textContent=`DEMO MATCH at guess ${found+1} of ${runList.length}. This shows only that the toy sample appears in a tiny built-in list; it says nothing about a Wi-Fi network.`;$('lab-result').className='result warn';writeLog(`Toy lab matched a candidate after ${found+1} local comparisons.`,'warn');}else{$('lab-result').textContent=`No match in ${runList.length} toy guesses. This does NOT prove the sample is secure; the list is tiny and incomplete.`;$('lab-result').className='result good';writeLog(`Toy lab completed: no match in ${runList.length} guesses.`,'ok');}return;}if(runList[i]===target)found=i;i++;$('lab-bar').style.width=`${Math.round(i/runList.length*100)}%`;},160);});
-  $('lab-clear').addEventListener('click',()=>{if(labTimer)clearInterval(labTimer);labTimer=null;$('lab-run').disabled=false;$('lab-password').value='';$('lab-bar').style.width='0';$('lab-result').textContent='Lab reset. No sample is retained.';$('lab-result').className='result';writeLog('Local educational lab reset.');});
-  $('clear-notes').addEventListener('click',()=>{$('recovery-notes').value='';$('recovery-result').textContent='Notes cleared. No recovery operation was performed.';writeLog('Recovery notes cleared.');});
-  function makeReport(){const checks=[...document.querySelectorAll('#audit-checks input')];return {application:'WIFI HUNTER',version:'1.0',generatedAt:new Date().toISOString(),mode:'Browser-only defensive education',networkDiscovery:{status:'Not performed; browser cannot enumerate Wi-Fi networks',fabricatedResults:false},credentialRecovery:{status:'Not available in browser; no credentials accessed'},selfAssessment:{marked:checks.filter(c=>c.checked).length,total:checks.length,controls:checks.map(c=>({control:c.value,marked:c.checked}))},privacy:{passwordsStored:false,outboundRequestsMade:false},notes:'Checklist answers are self-reported, not verified by a device scan.'};}
-  $('download-report').addEventListener('click',()=>{try{const report=makeReport();const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`wifi-hunter-report-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);$('report-result').textContent='Downloaded a JSON report containing only real session checklist data and explicit unavailable statuses.';$('report-result').className='result good';writeLog('Session report generated and downloaded.');}catch(e){$('report-result').textContent='Could not create the report in this browser.';$('report-result').className='result error';writeLog('Report generation failed.','bad');}});
-  $('clear-log').addEventListener('click',()=>{log.replaceChildren();writeLog('Activity log cleared.');});$('privacy-info').addEventListener('click',()=>{$('settings-result').textContent=`Privacy check: this page has ${location.protocol} origin, uses no external scripts, has no cookies, and application code makes no fetch/XHR/WebSocket requests. Password inputs are not persisted. Browser extensions and hosting infrastructure are outside this page’s control.`;writeLog('Privacy information displayed.');});
-})();
-</script>
+  <script>
+    (() => {
+      'use strict';
+      const instructions = {
+        iphone: 'On iPhone or iPad: open Settings → Wi-Fi. Nearby networks appear under the network list. Tap a network to join it.',
+        android: 'On Android: open Settings → Network & internet or Connections → Internet/Wi-Fi. Nearby networks appear in the Wi-Fi list.',
+        windows: 'On Windows: select the network/Wi-Fi icon in the taskbar, then open the available Wi-Fi network list.',
+        mac: 'On Mac: open Control Center → Wi-Fi, or use System Settings → Wi-Fi to view available networks.'
+      };
+      document.getElementById('steps-button').addEventListener('click', () => {
+        const device = document.getElementById('device').value;
+        document.getElementById('steps-result').textContent = instructions[device];
+      });
+    })();
+  </script>
 </body>
 </html>
